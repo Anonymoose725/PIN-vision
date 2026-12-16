@@ -6,3 +6,4 @@ venv
 
 # development
 pin_staging
+pins_in_dist.txt

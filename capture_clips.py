@@ -13,7 +13,7 @@ import cv2
 import numpy as np
 
 
-def generate_balanced_pins(count: int, seed: int = 42) -> list[str]:
+def generate_balanced_pins(count: int, seed: int = 725) -> list[str]:
     """Generate 4-digit PINs balanced across digits 0-9 with deliberate edge cases."""
     rng = random.Random(seed)
     pins: list[str] = []
@@ -71,7 +71,7 @@ def find_resume_index(out_dir: Path, total: int) -> int:
 
 def open_tested_writer(tmp_path: Path, fps: float, frame_size: tuple[int, int]):
     """
-    Probe codecs in preference order and verify frame writes succeed.
+    Probe codecs in preference order and verify frames actually write to disk.
     Falls back cleanly across Linux, Windows, and macOS OpenCV builds.
     """
     candidates = [
@@ -84,12 +84,15 @@ def open_tested_writer(tmp_path: Path, fps: float, frame_size: tuple[int, int]):
         probe_path = tmp_path.with_suffix(ext)
         fourcc = cv2.VideoWriter_fourcc(*codec)
         writer = cv2.VideoWriter(str(probe_path), fourcc, fps, frame_size)
-        if writer.isOpened() and writer.write(test_frame):
+        if writer.isOpened():
+            writer.write(test_frame)
             writer.release()
-            probe_path.unlink(missing_ok=True)
-            real_writer = cv2.VideoWriter(str(probe_path), fourcc, fps, frame_size)
-            return real_writer, probe_path, ext
-        writer.release()
+            if probe_path.exists() and probe_path.stat().st_size > 0:
+                probe_path.unlink(missing_ok=True)
+                real_writer = cv2.VideoWriter(str(probe_path), fourcc, fps, frame_size)
+                return real_writer, probe_path, ext
+        else:
+            writer.release()
         probe_path.unlink(missing_ok=True)
     raise RuntimeError("No working OpenCV VideoWriter codec found (tried avc1, mp4v, MJPG).")
 
@@ -171,7 +174,7 @@ def main():
     parser.add_argument("--height", type=int, default=720)
     parser.add_argument("--fps", type=int, default=30)
     parser.add_argument("--duration", type=float, default=3.0, help="Clip length in seconds")
-    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--seed", type=int, default=725)
     args = parser.parse_args()
 
     staging_dir = args.staging_dir.expanduser()
