@@ -28,7 +28,7 @@ def generate_balanced_pins(count: int, seed: int = 42) -> list[str]:
         if len(pins) < count:
             pins.append(p)
 
-    # 2. Fill remaining slots using stratified digit pools so every digit appears evenly
+    # fill remaining slots using stratified digit pools so every digit appears evenly
     digits = [str(d) for d in range(10)]
     pool: list[str] = []
     while len(pins) < count:
@@ -118,7 +118,7 @@ def draw_hud(
     cv2.rectangle(overlay, (0, 0), (w, 125), (20, 20, 25), -1)
     cv2.addWeighted(overlay, 0.82, canvas, 0.18, 0, canvas)
 
-    # Left: Progress & split info
+    # left: Progress & split info
     cv2.putText(
         canvas,
         f"Clip {idx + 1:04d} / {total:04d}  [{split_tag}]",
@@ -140,7 +140,7 @@ def draw_hud(
         cv2.LINE_AA,
     )
 
-    # Right: Large target PIN prompt
+    # right: Large target PIN prompt
     spaced_pin = " ".join(pin)
     cv2.putText(
         canvas,
@@ -153,7 +153,7 @@ def draw_hud(
         cv2.LINE_AA,
     )
 
-    # Recording progress bar along bottom of HUD
+    # recording progress bar along bottom of HUD
     if recording:
         bar_w = int(w * min(max(rec_progress, 0.0), 1.0))
         cv2.rectangle(canvas, (0, 117), (bar_w, 125), (0, 0, 255), -1)
@@ -196,7 +196,7 @@ def main():
     print("[CONTROLS] [SPACE] Record  |  [R] Redo Previous  |  [S] Skip  |  [Q] Quit")
 
     status_msg = "READY - Press [SPACE] to record"
-    win_name = "PIN Capture Studio"
+    win_name = "PIN Capture"
     cv2.namedWindow(win_name, cv2.WINDOW_NORMAL)
 
     while idx < len(pins):
@@ -249,7 +249,7 @@ def main():
 
             writer.release()
             elapsed = time.perf_counter() - t_start
-            tmp_file.replace(final_file)  # Atomic rename once fully closed
+            tmp_file.replace(final_file)  # atomic rename once fully closed
 
             status_msg = f"SAVED {final_file.name} ({elapsed:.2f}s) | [SPACE] Next | [R] Redo"
             idx += 1
