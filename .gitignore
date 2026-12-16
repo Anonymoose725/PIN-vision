@@ -3,3 +3,6 @@ venv
 
 # misc / OS
 .DS_Store
+
+# development
+pin_staging
