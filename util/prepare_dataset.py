@@ -57,7 +57,7 @@ def resample_indices(num_frames: int, target_frames: int) -> np.ndarray:
 
 def process_clip(
     video_path: Path,
-    landmarker_options: vision.HandLandmarkerOptions,
+    landmarker_options,
     target_frames: int = 64,
     roi_size: int = 128,
 ) -> tuple[np.ndarray, np.ndarray, int, float]:
