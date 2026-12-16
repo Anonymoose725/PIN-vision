@@ -163,7 +163,7 @@ def draw_hud(
 
 def main():
     parser = argparse.ArgumentParser(description="Webcam PIN clip collector")
-    parser.add_argument("--staging-dir", type=Path, default=Path.home() / "pin_staging")
+    parser.add_argument("--staging-dir", type=Path, default=Path.home() / "misc" / "PIN-vision",)
     parser.add_argument("--num-clips", type=int, default=200)
     parser.add_argument("--split-tag", type=str, default="in_dist", help="e.g. in_dist or shift_test")
     parser.add_argument("--cam", type=int, default=0, help="Webcam device index")
@@ -174,9 +174,10 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
-    raw_dir = args.staging_dir / "raw_videos" / args.split_tag
+    staging_dir = args.staging_dir.expanduser()
+    raw_dir = staging_dir / "raw_videos" / args.split_tag
     raw_dir.mkdir(parents=True, exist_ok=True)
-    pins_path = args.staging_dir / f"pins_{args.split_tag}.txt"
+    pins_path = staging_dir / f"pins_{args.split_tag}.txt"
 
     pins = load_or_create_pins(pins_path, args.num_clips, args.seed)
     idx = find_resume_index(raw_dir, len(pins))
