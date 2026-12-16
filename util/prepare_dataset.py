@@ -217,7 +217,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--data-dir",
         type=Path,
-        default=Path.home() / "misc" / "PIN-vision" / "PIN-videos",
+        default=Path(__file__).resolve().parents[1] / "data",
     )
     parser.add_argument(
         "--model-path",
