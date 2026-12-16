@@ -1,13 +1,24 @@
-# python / jupyter
-venv
-
-# misc / OS
+# python / OS
+venv/
+.venv/
+__pycache__/
+*.py[cod]
 .DS_Store
+.ipynb_checkpoints/
 
-# development
-pin_staging
-raw_videos
-processed_npz
-checkpoints
-hand_landmarker.task
-dist
+# dataset artifacts + packaged archives, not to be kept in git
+data/raw_videos/
+data/processed_npz/
+dist/
+*.tar.gz
+*.zip
+*.mp4
+*.mov
+*.avi
+*.npz
+
+# auto-downloaded mediapipe model / pytorch checkpoints
+util/hand_landmarker.task
+*.task
+checkpoints/
+runs/
