@@ -8,4 +8,5 @@ venv
 pin_staging
 pins_in_dist.txt
 pins_*
+PIN-videos
 raw_videos
