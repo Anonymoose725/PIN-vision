@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>PIN Pad</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        body {
+            margin: 0;
+            height: 100dvh;
+            background: #111318;
+            color: #fff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding-bottom: 7vh;
+        }
+
+        .prompt {
+            font-size: 1.05rem;
+            opacity: 0.85;
+            margin-bottom: 18px;
+        }
+
+        .dots {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 42px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.75);
+            transition: background 0.08s;
+        }
+
+        .dot.filled {
+            background: #fff;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 78px);
+            gap: 18px 24px;
+            justify-items: center;
+        }
+
+        button {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.14);
+            color: #fff;
+            font-size: 2rem;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        button:active {
+            background: rgba(255, 255, 255, 0.45);
+        }
+
+        .zero {
+            grid-column: 2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="prompt">Enter Passcode</div>
+    <div class="dots" id="dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <script>
+        const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
+        const grid = document.getElementById("grid");
+        const dots = [...document.querySelectorAll(".dot")];
+        let count = 0;
+
+        keys.forEach(k => {
+            const btn = document.createElement("button");
+            btn.textContent = k;
+            if (k === "0") btn.className = "zero";
+            btn.addEventListener("pointerdown", () => {
+                if (navigator.vibrate) navigator.vibrate(12);
+                if (count < 4) dots[count++].classList.add("filled");
+                if (count === 4) {
+                    setTimeout(() => { dots.forEach(d => d.classList.remove("filled")); count = 0; }, 250);
+                }
+            });
+            grid.appendChild(btn);
+        });
+    </script>
+</body>
+
+</html>
