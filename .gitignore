@@ -22,3 +22,6 @@ util/hand_landmarker.task
 *.task
 checkpoints/
 runs/
+
+# misc
+roi_preview.png
