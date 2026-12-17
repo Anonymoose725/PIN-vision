@@ -21,7 +21,7 @@ import torch
 import torch.nn.functional as F
 from torch.utils.data import DataLoader, Dataset, get_worker_info
 
-AugmentMode = ["none", "standard", "corrupt_flip", "corrupt_reverse"]
+AugmentMode = Literal["none", "standard", "corrupt_flip", "corrupt_reverse"]
 
 def seed_all(seed = 725):
     random.seed(seed)
@@ -200,7 +200,7 @@ class DataBundle:
     test_loader: DataLoader
     stress_loader: DataLoader
     
-def build_dataloaders(dir: Path, batch_size=8, target_frames=64, image_size=128, train_augment="standard", num_workers=0, seed=725):
+def build_dataloaders(dir: Path, batch_size=8, target_frames=64, image_size=128, train_augment:AugmentMode="standard", num_workers=0, seed=725):
     """Create train, val, test, stress DataLoaders for roi_frames"""
     path = Path(dir).expanduser()
     pin_mem = torch.cuda.is_available() # pinned memory allocated for pytorch device
