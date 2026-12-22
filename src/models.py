@@ -131,6 +131,16 @@ class ConvNeXtTinyBiGRU(nn.Module):
         # freeze the backbone and replace head with PIN decoder
         self.features.requires_grad_(False) # loops over self.features.parameters() and sets each requires_grad = False
         self.decoder = PinDecoder(in_dim=in_dim, hidden_dim=hidden_dim, dropout=dropout, use_gru=use_gru, pool_mode=pool_mode)
+      
+    def set_backbone_trainable(self, mode: str = "last"):
+        """mode: 'none' (frozen), 'last' (unfreeze final stage), or 'all'."""
+        self.features.requires_grad_(False)
+        if mode == "last":
+            self.features[-2:].requires_grad_(True)
+        elif mode == "all":
+            self.features.requires_grad_(True)
+        elif mode != "none":
+            raise ValueError(f"Unknown mode: {mode!r}")
         
     def forward(self, x: torch.Tensor, return_attn: bool = False):
         # x: (B, 3, T, H, W)
@@ -143,8 +153,12 @@ class ConvNeXtTinyBiGRU(nn.Module):
         frames = x.permute(0, 2, 1, 3, 4).reshape(B*T, C, H, W) # -> frames: (B*T, C, H, W)
 
         # 3. extract features
-        with torch.no_grad():
-            pooled = self.pool(self.features(frames)) # pooled: (B*T, 768, 1, 1)
+        if any(p.requires_grad for p in self.features.parameters()):
+            pooled = self.pool(self.features(frames))
+        else:
+            with torch.no_grad():
+                pooled = self.pool(self.features(frames)) # pooled: (B*T, 768, 1, 1)
+                
         features = pooled.flatten(1) # -> (B*T, 768)
         
         # 4. restore timeline
