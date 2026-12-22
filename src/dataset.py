@@ -199,6 +199,7 @@ class DataBundle:
     val_loader: DataLoader
     test_loader: DataLoader
     stress_loader: DataLoader
+    def __iter__(self): return iter((self.train_loader, self.val_loader, self.test_loader, self.stress_loader))
     
 def build_dataloaders(dir: Path, batch_size=8, target_frames=64, image_size=128, train_augment:AugmentMode="standard", num_workers=0, seed=725):
     """Create train, val, test, stress DataLoaders for roi_frames"""
