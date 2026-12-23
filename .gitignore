@@ -25,3 +25,5 @@ runs/
 
 # misc
 roi_preview.png
+src/models_old.py
+PIN-vision_old.ipynb
